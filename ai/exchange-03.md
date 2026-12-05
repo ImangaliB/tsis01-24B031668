@@ -46,8 +46,9 @@ The complete response (22-row CSV plus the paragraph on ambiguous criteria) is s
 - T-15 expects a Lighthouse score; Lighthouse was not available in the in-app browser, so I
   replaced it with scripted checks (landmarks, one h1, alt text, contrast values from the CSS
   tokens) and a manual keyboard pass, and wrote down that Lighthouse was not run.
-- T-17 (Safari/Firefox) and the deployed-site tests T-13, T-18..T-20, T-22 cannot be run before
-  upload; they were executed after deployment.
+- The deployed-site tests T-13, T-18..T-20, T-22 could only run after upload; they were executed
+  on the live site. T-17 (Safari/Firefox) was **not executed**: I tested only in Chromium-based
+  browsers, and this is recorded as a limitation.
 - Ambiguity notes were valid: AC-04 "reload" passes trivially because `?lang=` stays in the URL,
   so the test opens the bare URL instead (accepted). AC-06 wording "3rd year (since 2024)" does
   not match the page exactly; the test checks the facts, not the exact string.
@@ -59,5 +60,6 @@ The complete response (22-row CSV plus the paragraph on ambiguous criteria) is s
 
 ## Verification sources
 
-- Real execution in the Claude in-app browser (Chromium) at 375×812 and desktop width, my own
-  phone and the second tester's devices (see `docs/04_testing.md`), git history scan.
+- Real execution in the Claude in-app browser (Chromium) at 320–1920 px, headless Chrome with
+  device emulation, the live site, the manual tester's feedback (T-26) and a git history scan
+  (see `docs/04_testing.md`).
