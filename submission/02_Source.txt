@@ -1,2 +1,5 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/ImangaliB/tsis01-24B031668
+Release tag: v1.0 (https://github.com/ImangaliB/tsis01-24B031668/tree/v1.0)
+Vibe platform project: Claude Code (Anthropic) runs locally and has no hosted project page; the complete vibe-coding record is in the same repository: https://github.com/ImangaliB/tsis01-24B031668/tree/v1.0/ai and https://github.com/ImangaliB/tsis01-24B031668/tree/v1.0/docs/evidence
+Website: https://tsis01-24b03166.free.je/
+Contents: complete source (src/), README.md, AGENTS.md (repository instructions), LICENSES.md (license information), diagram sources (docs/diagrams/*.mmd, *.puml).

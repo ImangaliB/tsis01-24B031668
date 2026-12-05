@@ -1,4 +1,9 @@
-URL: https://
+URL: https://tsis01-24b03166.free.je/
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: not required (the site has no login)
 Known limitations:
+- InfinityFree free hosting shows a JavaScript browser check and sets its own __test cookie; non-browser clients (curl, some bots) cannot read the site.
+- Translations are applied by JavaScript; without JavaScript the page is shown in English only, and search engines index the English fallback.
+- The contact form opens a public GitHub issue: the visitor needs a GitHub account and the message is public.
+- Messages are limited to 1000 characters so the GitHub URL stays under 8000 characters.
+- Free subdomain tsis01-24b03166.free.je on InfinityFree; no custom domain.
