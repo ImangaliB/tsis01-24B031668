@@ -61,6 +61,8 @@ with the InfinityFree File Manager, then test `https://<subdomain>/` in kk, ru a
 - CSS: mobile-first, breakpoint 900 px, colours and spacing only through custom properties.
 - JS: no `innerHTML`, `eval` or `document.write`; write text with `textContent`; build URLs with
   `URLSearchParams`. Respect `prefers-reduced-motion`.
+- Caching: CSS/JS are cached by browsers for 7 days (`.htaccess`), so every deployment that changes
+  CSS or JS must bump the `?v=` version in the `<link>`/`<script>` URLs of `index.html` and `404.html`.
 - Security: only relative or `https://` URLs; external links use `target="_blank"` with
   `rel="noopener noreferrer"`.
 - Privacy: never add phone number, home address, grades, documents, photos of other people,

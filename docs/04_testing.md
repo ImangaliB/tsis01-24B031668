@@ -79,6 +79,7 @@ scripted tests above.
 | D-03 | Review R-03 | Checker passed although the HTTPS rule could be missing (matched a comment). | Stronger checks + mutation test. | `efc12d7` | 60/60 |
 | D-04 | Review R-11 | A `?lang=` link was not remembered for the next visit. | Store the language from a valid `?lang=` on first load. | `866a455` | T-05 PASS |
 | D-05 | My review of the first output | 404 page broke at nested missing URLs (relative paths); GitHub trademark logo used as "own icon". | Root-relative paths, own icon (`ai/exchange-05.md`). | `e2125b1` | T-13 PASS |
+| D-06 | Me, hosted re-check after updating `index.html` and `i18n.js` | The browser kept the old `js/i18n.js` from its cache (7-day `mod_expires` rule from R-09) while the new `index.html` was loaded, so the new project-role line stayed in English in kk/ru for returning visitors. | Version query `?v=1.0` on all CSS/JS URLs in both pages; AGENTS.md now requires bumping it on every deploy. | see `git log --grep D-06` | T-28 |
 | – | Manual tester (T-26) | No defect reported. | – | – | – |
 
 Test-procedure problems (not product defects), recorded honestly: the first T-02 run measured the
