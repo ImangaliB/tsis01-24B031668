@@ -1,0 +1,62 @@
+[PASS] i18n.js parses as JSON
+[PASS] i18n has en, ru, kk
+[PASS] i18n[en] has the same keys as en
+[PASS] i18n[en] has no empty values
+[PASS] i18n[ru] has the same keys as en
+[PASS] i18n[ru] has no empty values
+[PASS] i18n[kk] has the same keys as en
+[PASS] i18n[kk] has no empty values
+[PASS] i18n[ru] has no untranslated (English) values
+[PASS] i18n[kk] has no untranslated (English) values
+[PASS] kk text uses Kazakh-specific letters
+[PASS] ru text is Cyrillic
+[PASS] index.html: <meta charset=utf-8>
+[PASS] index.html: viewport meta
+[PASS] index.html: meaningful <title>  (Imangali Bazarbay — Information Systems student at KBTU)
+[PASS] index.html: <html lang> set
+[PASS] index.html: button data-testid=lang-kk
+[PASS] index.html: button data-testid=lang-ru
+[PASS] index.html: button data-testid=lang-en
+[PASS] index.html: every <img> has alt
+[PASS] index.html: all data-i18n keys exist in dictionary
+[PASS] index.html: no http:// links or assets
+[PASS] index.html: local links/assets exist
+[PASS] index.html: target=_blank links use rel=noopener noreferrer
+[PASS] 404.html: <meta charset=utf-8>
+[PASS] 404.html: viewport meta
+[PASS] 404.html: meaningful <title>
+[PASS] 404.html: <html lang> set
+[PASS] 404.html: button data-testid=lang-kk
+[PASS] 404.html: button data-testid=lang-ru
+[PASS] 404.html: button data-testid=lang-en
+[PASS] 404.html: every <img> has alt
+[PASS] 404.html: all data-i18n keys exist in dictionary
+[PASS] 404.html: no http:// links or assets
+[PASS] 404.html: local links/assets exist
+[PASS] 404.html: target=_blank links use rel=noopener noreferrer
+[PASS] index.html: data-section=intro
+[PASS] index.html: data-section=education
+[PASS] index.html: data-section=subjects
+[PASS] index.html: data-section=activities
+[PASS] index.html: data-section=projects
+[PASS] index.html: data-section=plans
+[PASS] index.html: data-section=contact
+[PASS] index.html: data-section=privacy
+[PASS] index.html: menu button data-testid=menu
+[PASS] index.html: first link is the skip link
+[PASS] no http:// URLs in any source file
+[PASS] no secrets in source files
+[PASS] no innerHTML/eval/document.write in JS
+[PASS] total size of src/ < 150 KB  (84.1 KB)
+[PASS] .htaccess redirects to https
+[PASS] .htaccess sets Content-Security-Policy
+[PASS] .htaccess sets X-Content-Type-Options
+[PASS] .htaccess sets Strict-Transport-Security
+[PASS] .htaccess sets Referrer-Policy
+[PASS] no e-mail address or phone number in the site
+[PASS] exactly one <h1> in index.html
+[PASS] subjects section lists 10 subjects (AC-07)
+[PASS] every form field has a <label for>
+[PASS] no unused dictionary keys
+
+60/60 checks passed
