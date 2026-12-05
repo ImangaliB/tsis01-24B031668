@@ -1,0 +1,36 @@
+You are generating the FIRST VERSION of a static personal website for a university course (Software Engineering, TSIS #01). Work only inside this folder:
+/Users/imangali_bazarbay/Desktop/soft/tsis01-24B031668/docs/evidence/first-output/
+Create exactly these files there and nothing else: index.html, 404.html, css/style.css, js/i18n.js, js/app.js, img/monogram.svg, img/favicon.svg, .htaccess. Do not run git, do not touch any other folder, do not download anything.
+
+CONTEXT (read these files first, they are the approved requirements and design):
+- /Users/imangali_bazarbay/Desktop/soft/tsis01-24B031668/docs/01_requirements.md (FR-01..FR-12, NFR-01..NFR-08, US/AC)
+- /Users/imangali_bazarbay/Desktop/soft/tsis01-24B031668/docs/02_content_privacy.md (what may be public)
+- /Users/imangali_bazarbay/Desktop/soft/tsis01-24B031668/docs/03_design.md (architecture, language switching, decisions DD-01..DD-04)
+- /Users/imangali_bazarbay/Desktop/soft/tsis01-24B031668/docs/diagrams/wireframe-desktop.svg and wireframe-mobile.svg
+
+TRUE FACTS (use only these, invent nothing — no awards, no skills percentages, no fake testimonials, no lorem ipsum):
+- Name: Imangali Bazarbay. Student of Kazakh-British Technical University (KBTU), Almaty. Major: Information Systems. 3rd year, studying since 2024.
+- Previous school: Iqanat High School of Burabay, graduated 2024.
+- Completed KBTU subjects (10): Calculus, Linear Algebra, Discrete Mathematics, History of Kazakhstan, Principles of Programming 1, Principles of Programming 2, Databases, Basics of Information Systems, Object-Oriented Programming, Algorithms and Data Structures.
+- Hobbies: gym (strength training), graphic design.
+- Achievements: no competition awards yet — say honestly that current achievements are entering KBTU and completing the courses above.
+- Extracurricular: none besides the hobbies above — do not invent clubs.
+- Project: "Student Marketplace" — a TEAM project: campus marketplace where students buy and sell textbooks, electronics and dorm items; Spring Boot (Java 21, PostgreSQL) backend and React + Vite + TypeScript + Tailwind frontend; seller reviews and time-based discounts. Repo: https://github.com/orazbaevdnr/student-marketplace , demo: https://orazbaevdnr.github.io/student-marketplace/
+- Second project: this website itself (repo https://github.com/ImangaliB/tsis01-24B031668).
+- Plan: master's degree in Europe.
+- Contact: GitHub https://github.com/ImangaliB only. No e-mail, no phone, no address, no photo.
+
+HARD REQUIREMENTS (an automated grading script checks them):
+1. Languages kk, ru, en. All visible text, nav labels, buttons, form labels, validation messages, <title> and meta description must exist in all three. Put ALL strings in js/i18n.js as `window.I18N = { "en": {...}, "ru": {...}, "kk": {...} };` (valid JSON after the `=`), keys like "edu.kbtu.title". HTML elements use data-i18n="key"; attributes use data-i18n-attr="placeholder:key;aria-label:key2". index.html must also contain the English text as fallback.
+2. Language buttons on every page: <button data-testid="lang-kk">ҚАЗ</button>, data-testid="lang-ru" (РУС), data-testid="lang-en" (ENG), always visible (also on mobile, NOT inside the collapsible menu), aria-pressed on the active one. Switching sets document.documentElement.lang to kk/ru/en, updates title and meta description, saves to localStorage, updates ?lang= with history.replaceState, and keeps scroll position. Initial language: ?lang= → localStorage → navigator.language → en.
+3. Mobile menu button has data-testid="menu", aria-expanded, aria-controls; closes on link click and Escape.
+4. Sections with data-section: intro, education, subjects, activities, projects, plans, contact, privacy (ids the same).
+5. <meta charset="utf-8">, viewport meta, meaningful <title>. Every <img> has alt. No horizontal scrolling at 375 px width. Only relative asset paths; no http:// anywhere; no CDNs, no web fonts, no frameworks, no external requests on load (system font stack).
+6. Accessibility: skip link first, landmarks (header/nav/main/footer), visible :focus-visible, WCAG AA contrast, prefers-reduced-motion respected, subtle reveal-on-scroll animation (IntersectionObserver).
+7. Contact form (name, subject, message) with client-side validation messages in the current language (name 2–60 chars, subject 3–100, message 10–2000). On valid submit open https://github.com/ImangaliB/tsis01-24B031668/issues/new?title=...&body=... in a new tab built with URLSearchParams; tell the user the message will be public on GitHub. Never use innerHTML with user input.
+8. Privacy section: site stores only the language choice in localStorage, no analytics/cookies from the site, hosting provider may set a technical cookie, form does not send or store data.
+9. 404.html: same header with language buttons, message and link back home, in all three languages.
+10. .htaccess: force HTTPS redirect, ErrorDocument 404 /404.html, basic security headers (X-Content-Type-Options, Referrer-Policy, X-Frame-Options, a Content-Security-Policy that allows only 'self'), UTF-8 charset.
+11. Original visual design (not a copy of any template): restrained, readable, desktop = sticky left sidebar + content column with an education timeline and subject cards; mobile = sticky top bar. Accent colour of your choice with AA contrast.
+
+Write natural, correct Kazakh (Cyrillic, with ә ғ қ ң ө ұ ү һ і) and Russian, consistent terminology across languages. When finished, reply with: the list of files created, a short description of how the language switch works, and any requirement you could not meet.
