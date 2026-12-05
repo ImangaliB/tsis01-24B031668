@@ -43,7 +43,8 @@ people are used, so no third-party photo permission is needed.
 | Previous school (Iqanat High School of Burabay, 2024) | Public | Required content; school name only, no class or address. |
 | Completed subject names | Public | Required content. |
 | Grades, GPA, transcripts, certificates | Omitted | Forbidden by the assignment; sensitive. |
-| Student ID (24B031668) | Private | Appears only in the repository name and submission form as the course requires; not shown on the website. |
+| Student ID (24B031668) | Public (limited) | Not written in the website text. It is part of the required repository name `tsis01-24B031668`, so it appears in the repository link and in the GitHub issue URL used by the contact form (corrected after review finding R-02). A KBTU student ID is not a secret credential; accepted. |
+| City of the university (Almaty) | Public | Shown only as the location of KBTU, not as my home city. |
 | Hobbies (gym, graphic design) | Public | Low risk, personal by choice. |
 | GitHub profile | Public | Professional contact channel. |
 | Personal e-mail address | Omitted | Avoids spam; contact goes through GitHub instead. Git commits use the GitHub no-reply address. |
