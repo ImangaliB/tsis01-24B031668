@@ -1,0 +1,6 @@
+# local-only files — never commit secrets or hosting credentials
+.env
+*.local
+.DS_Store
+*.ftpconfig
+sftp-config.json
