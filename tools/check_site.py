@@ -136,7 +136,7 @@ def main():
                     continue
                 if url.startswith("http://"):
                     insecure.append(url)
-                if a.get("target") == "_blank" and "noopener" not in a.get("rel", ""):
+                if a.get("target") == "_blank" and not {"noopener", "noreferrer"} <= set(a.get("rel", "").split()):
                     bad_rel.append(url)
                 if not re.match(r"^(https:|mailto:|#|data:|\?|/$)", url):
                     local = url.split("#")[0].split("?")[0].lstrip("/")
@@ -144,7 +144,7 @@ def main():
                         missing_files.append(url)
         check(f"{page}: no http:// links or assets", not insecure, str(insecure))
         check(f"{page}: local links/assets exist", not missing_files, str(missing_files))
-        check(f"{page}: target=_blank links use rel=noopener", not bad_rel, str(bad_rel))
+        check(f"{page}: target=_blank links use rel=noopener noreferrer", not bad_rel, str(bad_rel))
 
     index = read(os.path.join(SRC, "index.html"))
     ic = Collector()
@@ -172,14 +172,37 @@ def main():
                         insecure_any.append(f"{name}: {m.group(0)}")
                 if secret_re.search(text):
                     secrets.append(name)
-                if name.endswith(".js") and re.search(r"\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write|eval\(", text):
+                if name.endswith(".js") and re.search(r"\.(inner|outer)HTML\s*\+?=|insertAdjacentHTML|document\.write|eval\(|new Function|javascript:", text):
                     unsafe.append(name)
     check("no http:// URLs in any source file", not insecure_any, str(insecure_any[:5]))
     check("no secrets in source files", not secrets, str(secrets))
     check("no innerHTML/eval/document.write in JS", not unsafe, str(unsafe))
     check("total size of src/ < 150 KB", total < 150 * 1024, f"{total / 1024:.1f} KB")
-    check(".htaccess forces HTTPS", os.path.exists(os.path.join(SRC, ".htaccess")) and
-          "https" in read(os.path.join(SRC, ".htaccess")).lower())
+    ht = read(os.path.join(SRC, ".htaccess")) if os.path.exists(os.path.join(SRC, ".htaccess")) else ""
+    check(".htaccess redirects to https", bool(re.search(r"^\s*RewriteRule .*https://", ht, re.M)))
+    for header in ("Content-Security-Policy", "X-Content-Type-Options", "Strict-Transport-Security", "Referrer-Policy"):
+        check(f".htaccess sets {header}", header in ht)
+
+    # ---------- privacy and structure (review finding R-03) ----------
+    site_text = "".join(read(os.path.join(r, n)) for r, _, fs in os.walk(SRC) for n in fs
+                        if n.endswith((".html", ".js", ".css")))
+    check("no e-mail address or phone number in the site", not re.search(
+        r"[\w.+-]+@[\w-]+\.[a-z]{2,}|\+?[78][\s(-]*7\d{2}[\s)-]*\d{3}", site_text))
+    check("exactly one <h1> in index.html", sum(1 for t, _ in ic.tags if t == "h1") == 1)
+    subjects = re.search(r'data-section="subjects".*?</section>', index, re.S)
+    check("subjects section lists 10 subjects (AC-07)", bool(subjects) and subjects.group(0).count('data-i18n="subj.') - 2 == 20,
+          "name+desc keys found: " + str(subjects.group(0).count('data-i18n="subj.') - 2 if subjects else 0))
+    labelled = {a.get("for") for t, a in ic.tags if t == "label"}
+    fields = [a.get("id") for t, a in ic.tags if t in ("input", "textarea", "select")]
+    check("every form field has a <label for>", all(f in labelled for f in fields), str(fields))
+    if i18n:
+        used_all = set(re.findall(r'data-i18n(?:-attr)?="([^"]+)"', site_text))
+        flat = set()
+        for u in used_all:
+            flat |= {p.split(":", 1)[-1].strip() for p in u.split(";")}
+        flat |= set(re.findall(r"'((?:form|ui|nav)\.[a-z.]+[A-Za-z]*)'", site_text))
+        unused = sorted(k for k in i18n["en"] if k not in flat)
+        check("no unused dictionary keys", not unused, str(unused[:8]))
 
     # ---------- report ----------
     failed = 0
