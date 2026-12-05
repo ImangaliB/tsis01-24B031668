@@ -50,7 +50,7 @@ people are used, so no third-party photo permission is needed.
 | Personal e-mail address | Omitted | Avoids spam; contact goes through GitHub instead. Git commits use the GitHub no-reply address. |
 | Phone number, home address, city of residence, date of birth | Omitted | Forbidden / unnecessary personal data. |
 | Photos of me or of other people | Omitted | Not needed; avoids consent and privacy issues. |
-| Teammates' names | Omitted | The project link points to the public team repository; no teammate names or photos are published on my site. |
+| Teammates' names | Omitted | No teammate names or photos are written on my site; the link to the public team repository shows only the owner's GitHub username, which is already public. My own role (frontend and design) is stated. |
 | Hosting, GitHub and e-mail passwords | Private | Never written in any file or commit. |
 
 ## Permissions
@@ -68,7 +68,7 @@ people are used, so no third-party photo permission is needed.
 | Copyright | Using images, icons, fonts or code without a licence. | Only own SVG artwork and system fonts; no third-party libraries; every item listed in `LICENSES.md`. | Low |
 | False claims | AI-generated text inventing awards, skills or experience (the first AI output contained generic claims). | I rewrote all content from my own facts; "achievements" section states honestly that I have no competition awards yet; team project marked as team work. | Low |
 | Bias in generated text | AI translations or descriptions that sound boastful, gendered or culturally odd, especially in Kazakh. | I reviewed kk/ru/en myself, used neutral wording, kept the same meaning in all three languages. | Medium (Kazakh is my second working language for technical terms) |
-| Account security | Losing the GitHub or InfinityFree account, leaking credentials into the public repo. | Strong unique passwords and 2FA on GitHub; no credentials in files; `.gitignore` for local secrets; credentials never pasted into AI prompts. | Low |
+| Account security | Losing the GitHub or InfinityFree account, leaking credentials into the public repo. | Separate passwords for GitHub and InfinityFree, GitHub pushes with a personal access token instead of the password (enabling 2FA is my next step); no credentials in files; `.gitignore` for local secrets; credentials never pasted into AI prompts. | Low |
 | Spam / abuse via contact form | Bots sending spam to me. | The form does not send anything itself; it opens a GitHub issue that requires a GitHub login, so GitHub's own spam protection applies. | Low |
 
 ## Contact method
