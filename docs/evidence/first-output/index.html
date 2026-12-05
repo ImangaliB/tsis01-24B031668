@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Imangali Bazarbay — Information Systems student at KBTU</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Personal website of Imangali Bazarbay, a third-year Information Systems student at Kazakh-British Technical University: education, completed subjects, projects and plans.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <div class="layout">
+    <header class="site-header">
+      <div class="bar">
+        <a class="brand" href="#intro">
+          <img class="brand-mark" src="img/monogram.svg" width="72" height="72" alt="IB monogram" data-i18n-attr="alt:ui.monogramAlt">
+          <span class="brand-text">
+            <span class="brand-name" data-i18n="intro.name">Imangali Bazarbay</span>
+            <span class="brand-role" data-i18n="ui.role">Information Systems · KBTU</span>
+          </span>
+        </a>
+
+        <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:ui.langGroup">
+          <button type="button" class="lang-btn" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="Қазақ тілі" aria-pressed="false">ҚАЗ</button>
+          <button type="button" class="lang-btn" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="Русский язык" aria-pressed="false">РУС</button>
+          <button type="button" class="lang-btn" data-lang="en" data-testid="lang-en" lang="en" aria-label="English" aria-pressed="true">ENG</button>
+        </div>
+
+        <button type="button" class="menu-btn" data-testid="menu" aria-expanded="false" aria-controls="site-nav">
+          <svg class="menu-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path class="menu-icon-open" d="M3 5h14M3 10h14M3 15h14"/>
+            <path class="menu-icon-close" d="M5 5l10 10M15 5L5 15"/>
+          </svg>
+          <span class="menu-label" data-i18n="ui.menu">Menu</span>
+        </button>
+      </div>
+
+      <nav id="site-nav" class="site-nav" aria-label="Sections" data-i18n-attr="aria-label:nav.label">
+        <ul class="nav-list">
+          <li><a href="#intro" data-i18n="nav.intro">Home</a></li>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+        </ul>
+        <a class="nav-github" href="https://github.com/ImangaliB" target="_blank" rel="noopener noreferrer">
+          <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+          <span>GitHub</span>
+          <span class="sr-only" data-i18n="ui.newTab">(opens in a new tab)</span>
+        </a>
+      </nav>
+    </header>
+
+    <div class="content">
+      <main id="main" tabindex="-1">
+
+        <section id="intro" data-section="intro" class="section intro reveal" aria-labelledby="intro-title">
+          <p class="kicker" data-i18n="intro.kicker">Information Systems · KBTU · Almaty</p>
+          <h1 id="intro-title" class="intro-name" data-i18n="intro.name">Imangali Bazarbay</h1>
+          <p class="intro-tagline" data-i18n="intro.tagline">Third-year Information Systems student at Kazakh-British Technical University.</p>
+          <p class="intro-text" data-i18n="intro.text">I have been studying at KBTU in Almaty since 2024. On this site you will find my education, the subjects I have completed, my projects and my plan to do a master's degree in Europe.</p>
+          <p class="actions">
+            <a class="btn btn-primary" href="#projects" data-i18n="intro.ctaProjects">See projects</a>
+            <a class="btn btn-ghost" href="#contact" data-i18n="intro.ctaContact">Write to me</a>
+          </p>
+        </section>
+
+        <section id="education" data-section="education" class="section reveal" aria-labelledby="education-title">
+          <h2 id="education-title" class="section-title" data-i18n="edu.title">Education</h2>
+          <p class="section-lead" data-i18n="edu.lead">Where I study now and where I studied before.</p>
+          <ol class="timeline">
+            <li class="timeline-item is-current">
+              <p class="timeline-period" data-i18n="edu.kbtu.period">2024 — present</p>
+              <h3 class="timeline-title" data-i18n="edu.kbtu.title">Kazakh-British Technical University (KBTU), Almaty</h3>
+              <p class="timeline-meta" data-i18n="edu.kbtu.major">Major: Information Systems · 3rd year</p>
+              <p data-i18n="edu.kbtu.text">I study programming, databases, algorithms and how information systems support the work of organisations.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="timeline-period" data-i18n="edu.school.period">Graduated in 2024</p>
+              <h3 class="timeline-title" data-i18n="edu.school.title">Iqanat High School of Burabay</h3>
+              <p data-i18n="edu.school.text">Secondary education before entering KBTU.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="subjects" data-section="subjects" class="section reveal" aria-labelledby="subjects-title">
+          <h2 id="subjects-title" class="section-title" data-i18n="subj.title">Completed subjects</h2>
+          <p class="section-lead" data-i18n="subj.lead">Ten KBTU courses I have completed so far.</p>
+          <ul class="cards">
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.calc.name">Calculus</h3>
+              <p data-i18n="subj.calc.desc">Limits, derivatives, integrals and their use in applied problems.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.linalg.name">Linear Algebra</h3>
+              <p data-i18n="subj.linalg.desc">Matrices, determinants, systems of linear equations and vector spaces.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.discrete.name">Discrete Mathematics</h3>
+              <p data-i18n="subj.discrete.desc">Logic, sets, combinatorics, graphs and methods of proof.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.history.name">History of Kazakhstan</h3>
+              <p data-i18n="subj.history.desc">The history of Kazakhstan from ancient times to the independent state.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.pp1.name">Principles of Programming 1</h3>
+              <p data-i18n="subj.pp1.desc">First steps in programming: variables, conditions, loops and functions.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.pp2.name">Principles of Programming 2</h3>
+              <p data-i18n="subj.pp2.desc">More programming practice: data structures, working with files and larger programs.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.db.name">Databases</h3>
+              <p data-i18n="subj.db.desc">The relational model, SQL queries, ER diagrams and normalisation.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.bis.name">Basics of Information Systems</h3>
+              <p data-i18n="subj.bis.desc">What information systems are, what they consist of and what role they play in organisations.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.oop.name">Object-Oriented Programming</h3>
+              <p data-i18n="subj.oop.desc">Classes and objects, encapsulation, inheritance, polymorphism and interfaces.</p>
+            </li>
+            <li class="card subject">
+              <h3 class="card-title" data-i18n="subj.algo.name">Algorithms and Data Structures</h3>
+              <p data-i18n="subj.algo.desc">Algorithm complexity, sorting and searching, lists, trees, graphs and hash tables.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section id="activities" data-section="activities" class="section reveal" aria-labelledby="activities-title">
+          <h2 id="activities-title" class="section-title" data-i18n="act.title">Activities</h2>
+          <p class="section-lead" data-i18n="act.lead">What I do outside lectures, described honestly.</p>
+          <div class="grid-2">
+            <article class="panel">
+              <h3 class="panel-title" data-i18n="act.hobbies.title">Hobbies</h3>
+              <dl class="hobbies">
+                <dt data-i18n="act.gym.title">Gym</dt>
+                <dd data-i18n="act.gym.text">Strength training. It helps me stay disciplined and take a break from the screen.</dd>
+                <dt data-i18n="act.design.title">Graphic design</dt>
+                <dd data-i18n="act.design.text">Composition, colour and typography: I like making things look clean and clear.</dd>
+              </dl>
+            </article>
+            <div class="stack">
+              <article class="panel">
+                <h3 class="panel-title" data-i18n="act.achv.title">Achievements</h3>
+                <p data-i18n="act.achv.text">I have no competition awards yet. My current achievements are entering KBTU and completing the ten courses listed above.</p>
+              </article>
+              <article class="panel">
+                <h3 class="panel-title" data-i18n="act.extra.title">Extracurricular activities</h3>
+                <p data-i18n="act.extra.text">Apart from the hobbies above, I am not a member of any clubs or organisations at the moment.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" data-section="projects" class="section reveal" aria-labelledby="projects-title">
+          <h2 id="projects-title" class="section-title" data-i18n="proj.title">Projects</h2>
+          <p class="section-lead" data-i18n="proj.lead">Real work with public source code.</p>
+          <div class="projects">
+            <article class="project">
+              <p class="badge" data-i18n="proj.market.badge">Team project</p>
+              <h3 class="project-title" data-i18n="proj.market.title">Student Marketplace</h3>
+              <p data-i18n="proj.market.text">A campus marketplace where students buy and sell textbooks, electronics and dorm items. It has seller reviews and time-based discounts.</p>
+              <p class="project-stack" data-i18n="proj.market.stack">Backend: Spring Boot (Java 21, PostgreSQL). Frontend: React, Vite, TypeScript, Tailwind.</p>
+              <p class="project-links">
+                <a class="link-arrow" href="https://github.com/orazbaevdnr/student-marketplace" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.repo">Source code</span> <span class="sr-only" data-i18n="ui.newTab">(opens in a new tab)</span></a>
+                <a class="link-arrow" href="https://orazbaevdnr.github.io/student-marketplace/" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.demo">Live demo</span> <span class="sr-only" data-i18n="ui.newTab">(opens in a new tab)</span></a>
+              </p>
+            </article>
+            <article class="project">
+              <p class="badge" data-i18n="proj.site.badge">Course project</p>
+              <h3 class="project-title" data-i18n="proj.site.title">This website</h3>
+              <p data-i18n="proj.site.text">My personal website in three languages, made for the Software Engineering course with plain HTML, CSS and JavaScript, without frameworks or trackers.</p>
+              <p class="project-stack" data-i18n="proj.site.stack">HTML, CSS, JavaScript · Kazakh, Russian, English</p>
+              <p class="project-links">
+                <a class="link-arrow" href="https://github.com/ImangaliB/tsis01-24B031668" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.repo">Source code</span> <span class="sr-only" data-i18n="ui.newTab">(opens in a new tab)</span></a>
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="plans" data-section="plans" class="section reveal" aria-labelledby="plans-title">
+          <h2 id="plans-title" class="section-title" data-i18n="plans.title">Plans</h2>
+          <div class="plans">
+            <p class="plans-main" data-i18n="plans.text">After my bachelor's degree I plan to continue my studies with a master's degree in Europe.</p>
+            <p data-i18n="plans.text2">Until then I want to finish my programme at KBTU and keep building projects like the ones above.</p>
+          </div>
+        </section>
+
+        <section id="contact" data-section="contact" class="section reveal" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="section-title" data-i18n="contact.title">Contact</h2>
+          <p class="section-lead" data-i18n="contact.lead">The best way to reach me is GitHub. I do not publish my e-mail address or phone number.</p>
+          <p>
+            <a class="btn btn-ghost" href="https://github.com/ImangaliB" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.github">My GitHub profile</span> <span class="sr-only" data-i18n="ui.newTab">(opens in a new tab)</span></a>
+          </p>
+
+          <form id="contact-form" class="form panel" novalidate aria-labelledby="form-title">
+            <h3 id="form-title" class="panel-title" data-i18n="contact.formTitle">Send a message</h3>
+            <p class="notice" id="form-notice" data-i18n="contact.notice">The form does not send anything by itself. After checking your input it opens a prefilled “New issue” page of this site's public GitHub repository in a new tab. You need a GitHub account, and your message will be public on GitHub.</p>
+
+            <div class="field">
+              <label for="f-name" data-i18n="form.name.label">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required
+                     aria-describedby="f-name-hint f-name-error"
+                     placeholder="Your name" data-i18n-attr="placeholder:form.name.placeholder">
+              <p class="hint" id="f-name-hint" data-i18n="form.name.hint">2–60 characters</p>
+              <p class="field-error" id="f-name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-subject" data-i18n="form.subject.label">Subject</label>
+              <input id="f-subject" name="subject" type="text" maxlength="100" required
+                     aria-describedby="f-subject-hint f-subject-error"
+                     placeholder="What is it about?" data-i18n-attr="placeholder:form.subject.placeholder">
+              <p class="hint" id="f-subject-hint" data-i18n="form.subject.hint">3–100 characters</p>
+              <p class="field-error" id="f-subject-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="f-message" data-i18n="form.message.label">Message</label>
+              <textarea id="f-message" name="message" rows="6" maxlength="2000" required
+                        aria-describedby="f-message-hint f-message-error"
+                        placeholder="Write your message here" data-i18n-attr="placeholder:form.message.placeholder"></textarea>
+              <p class="hint" id="f-message-hint" data-i18n="form.message.hint">10–2000 characters</p>
+              <p class="field-error" id="f-message-error"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" data-i18n="form.submit">Open on GitHub</button>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite">
+              <p class="form-status-text" id="form-status-text"></p>
+              <a class="form-status-link" id="form-status-link" href="https://github.com/ImangaliB/tsis01-24B031668/issues/new" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="form.fallbackLink">If no tab opened, use this link to GitHub</span> <span class="sr-only" data-i18n="ui.newTab">(opens in a new tab)</span></a>
+            </div>
+          </form>
+        </section>
+
+        <section id="privacy" data-section="privacy" class="section reveal" aria-labelledby="privacy-title">
+          <h2 id="privacy-title" class="section-title" data-i18n="privacy.title">Privacy</h2>
+          <p class="section-lead" data-i18n="privacy.lead">What this site does and does not collect.</p>
+          <ul class="checklist">
+            <li data-i18n="privacy.storage">The site stores only one value in your browser's localStorage: the language you chose (kk, ru or en).</li>
+            <li data-i18n="privacy.tracking">The site itself sets no cookies and uses no analytics, trackers, external fonts or third-party scripts.</li>
+            <li data-i18n="privacy.hosting">The hosting provider may set a technical cookie (for example, for its browser check). I do not control or read it.</li>
+            <li data-i18n="privacy.form">The contact form does not send or store any data. It only builds a link to GitHub in your browser; what you publish there is covered by GitHub's own rules.</li>
+          </ul>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <p data-i18n="footer.copy">© 2026 Imangali Bazarbay</p>
+        <p data-i18n="footer.ai">Made with AI assistance and reviewed by me.</p>
+        <p><a href="#intro" data-i18n="footer.top">Back to top</a></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
