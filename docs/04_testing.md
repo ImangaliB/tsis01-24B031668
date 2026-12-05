@@ -26,6 +26,7 @@ execution.
 | – | NFR-08 (other browsers) | – | T-17 Safari/Firefox | NOT RUN: only Chromium-based browsers (Chrome, Claude in-app browser) were tested by me; the manual tester’s browser was not recorded |
 | – | Usability | – | T-26 manual test | PASS |
 | – | NFR-08 (no JavaScript) | – | T-27 | PASS |
+| – | Deployment integrity | – | T-28 | PASS |
 | – | NFR-06 | – | T-22, T-23 | PASS |
 
 Test categories covered: navigation (T-06, T-07), three-language switching (T-01..T-05, T-20),

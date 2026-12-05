@@ -47,7 +47,7 @@
 [PASS] no http:// URLs in any source file
 [PASS] no secrets in source files
 [PASS] no innerHTML/eval/document.write in JS
-[PASS] total size of src/ < 150 KB  (84.1 KB)
+[PASS] total size of src/ < 150 KB  (84.4 KB)
 [PASS] .htaccess redirects to https
 [PASS] .htaccess sets Content-Security-Policy
 [PASS] .htaccess sets X-Content-Type-Options

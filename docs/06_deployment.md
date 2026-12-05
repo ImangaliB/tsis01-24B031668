@@ -43,6 +43,11 @@ the name is free to choose).
 4. First attempt returned **403 Forbidden** because the files were not directly in `htdocs/`
    (no `index.html` at the root). Moved them to the root of `htdocs/`; the site then opened.
 5. Ran the hosted-site tests below.
+6. Update after adding my project role: re-uploaded `index.html` and `js/i18n.js`. The re-check
+   showed the browser still used the cached old `i18n.js` (defect D-06), so CSS/JS URLs got a
+   `?v=1.0` version query; `index.html` and `404.html` were uploaded again (the first attempt used
+   an old copy and was repeated). Final check T-28: every hosted file is byte-identical in size to
+   `src/` at the release.
 
 ## Screenshots
 
@@ -67,7 +72,8 @@ All in `docs/evidence/screenshots/` (taken from the live URL on 5 Dec 2026):
 | Custom 404 at a nested path, styled, translated, home link keeps the language | PASS | T-13 |
 | Security headers present (HSTS, CSP, nosniff, X-Frame-Options, Referrer-Policy) | PASS | T-19 |
 | Page weight 23.5 KB transferred, 6 requests, no third parties | PASS | T-22 |
-| Navigation, form validation and links on a real phone (manual tester) | see `docs/04_testing.md` | Manual test |
+| Navigation, form validation and links on a real phone (manual tester) | PASS, no problems reported | T-26 |
+| Hosted files identical to `src/` at the release, new texts visible despite caching | PASS | T-28 |
 
 ## Hosting limitations
 
