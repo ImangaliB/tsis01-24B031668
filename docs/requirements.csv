@@ -1,1 +1,43 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"The home page shows the owner's name, a one-line tagline and a short introduction",high,1
+FR-02,FR,,"A language selector (KK / RU / EN) is visible on every page and switches all text, the page title and html lang",high,1
+FR-03,FR,,The chosen language is remembered between visits and can be set by a ?lang= link,medium,1
+FR-04,FR,,"The education section shows KBTU, the Information Systems major, year of study and the previous high school",high,1
+FR-05,FR,,The subjects section lists completed KBTU subjects with a short accurate description of each,high,1
+FR-06,FR,,"The activities section shows hobbies, achievements and extracurricular activities truthfully",medium,2
+FR-07,FR,,The projects section links to the project repository and live demo; links open safely in a new tab,medium,2
+FR-08,FR,,The plans section describes future study and career plans,medium,2
+FR-09,FR,,The contact section links to the GitHub profile and offers a form that validates input and prepares a GitHub issue without exposing private data,high,2
+FR-10,FR,,A short privacy statement explains what the site does and does not collect,high,2
+FR-11,FR,,A navigation menu links to every section; on small screens it collapses behind a menu button,high,1
+FR-12,FR,,A custom 404 page in the current language leads the visitor back to the home page,low,2
+NFR-01,NFR,,"Responsiveness: layout works from 320 px to 1920 px with no horizontal scrolling at 375 px",high,1
+NFR-02,NFR,,"Usability: every section reachable from the menu in at most 2 clicks; switching language keeps the scroll position",medium,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, skip link, visible focus, alt text, aria-pressed on language buttons, WCAG AA contrast, reduced motion",high,1
+NFR-04,NFR,,"Privacy: no phone, address, grades, documents or private e-mail; no trackers, external fonts or CDNs",high,1
+NFR-05,NFR,,"Security: HTTPS only, no http:// assets, no secrets in the repository, user input never inserted as HTML, security headers",high,2
+NFR-06,NFR,,Performance: total transfer under 150 KB and no third-party requests,medium,2
+NFR-07,NFR,,"Maintainability: all texts in one dictionary file separate from HTML/CSS; automated check confirms kk/ru/en key parity",medium,1
+NFR-08,NFR,,"Compatibility: current Chrome, Safari, Firefox and Edge; readable without JavaScript (English fallback)",medium,2
+US-01,US,FR-02,As a Kazakh-speaking visitor I want to read the whole site in Kazakh so that I understand everything in my native language,high,1
+AC-01,AC,US-01,"Given the home page in any language, When I press ҚАЗ, Then every visible text and the page title are in Kazakh and html lang is kk",high,1
+US-02,US,FR-02,As a Russian-speaking visitor I want to read the site in Russian,high,1
+AC-02,AC,US-02,"Given the home page in any language, When I press РУС, Then every visible text and the page title are in Russian and html lang is ru",high,1
+AC-03,AC,US-02,"Given the page in Russian, When I press ENG, Then all text returns to English and html lang is en",high,1
+US-03,US,FR-03,As a returning visitor I want the site to remember my language so that I do not choose it again,medium,1
+AC-04,AC,US-03,"Given I selected Russian, When I reload the page, Then it opens in Russian",medium,1
+AC-05,AC,US-03,"Given a link with ?lang=kk, When I open it, Then the page opens in Kazakh",medium,1
+US-04,US,FR-04,As a teacher or admissions officer I want to see the education and completed subjects so that I can understand the background,high,1
+AC-06,AC,US-04,"Given any language, When I choose Education in the menu, Then I see KBTU, Information Systems, 3rd year (since 2024) and Iqanat High School of Burabay (2024)",high,1
+AC-07,AC,US-04,"Given the subjects section, When I read it, Then all 10 completed subjects are listed each with a short description",high,1
+US-05,US,FR-11,As a phone user I want a compact menu so that I can move around the site on a small screen,high,1
+AC-08,AC,US-05,"Given a 375 px wide screen, When I open the menu and tap Projects, Then the page scrolls to Projects, the menu closes and there is no horizontal scrolling",high,1
+US-06,US,FR-09,As a visitor I want to send a message without needing a private phone number or e-mail,high,2
+AC-09,AC,US-06,"Given the contact form, When I submit it with empty or too short fields, Then error messages appear in the current language next to the fields",high,2
+AC-10,AC,US-06,"Given valid input, When I submit, Then a prefilled GitHub new-issue page opens in a new tab and nothing is stored on the website",high,2
+US-07,US,FR-07,As a classmate I want to open the projects so that I can see real work,medium,2
+AC-11,AC,US-07,"Given the projects section, When I click a project link, Then it opens over HTTPS in a new tab with rel=noopener noreferrer",medium,2
+US-08,US,FR-12,As a visitor who followed a broken link I want a helpful error page,low,2
+AC-12,AC,US-08,"Given a non-existent URL on the site, When it loads, Then a 404 page with language buttons and a link to the home page is shown",low,2
+US-09,US,NFR-03,As a keyboard user I want to reach every control without a mouse,high,2
+AC-13,AC,US-09,"Given the home page, When I press Tab from the top, Then the first stop is Skip to content, focus is always visible and every link, button and field is reachable",high,2
