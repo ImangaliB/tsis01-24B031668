@@ -265,7 +265,7 @@ text(s, 0.9, 0.8, 11.5, 0.9, "Summary of the report", 36, WHITE, True, FONT_HEAD
 lims = sub.get("known_limitations") or []
 text(s, 0.9, 1.9, 6.0, 4.8, ["T1–T3: requirements, privacy, design and UML written before code",
                              "T4–T5: AI-generated first version refined to full kk/ru/en",
-                             "T6–T7: traced tests, two real defects fixed, agentic review",
+                             "T6–T7: traced tests, real defects found and fixed, agentic review",
                              "T8: deployed on InfinityFree over HTTPS, tagged v1.0"], 17, WHITE)
 text(s, 7.4, 1.9, 5.2, 0.5, "Known limitations", 18, GOLD, True)
 text(s, 7.4, 2.5, 5.2, 3.0, lims[:4] or ["See 04_Demo.txt"], 14, SOFT)
