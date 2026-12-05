@@ -567,3 +567,9 @@ main:focus { outline: none; }
   }
   .reveal-ready .reveal { opacity: 1; transform: none; }
 }
+
+/* D-02: long Russian/Kazakh words (e.g. «Конфиденциальность») must wrap on 320 px screens. */
+h1, h2, h3, .section-title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
