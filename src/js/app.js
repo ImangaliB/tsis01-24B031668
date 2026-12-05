@@ -8,7 +8,7 @@
   var SUPPORTED = ['kk', 'ru', 'en'];
   var DEFAULT_LANG = 'en';
   var STORAGE_KEY = 'lang';
-  var ISSUE_URL = 'https://github.com/ImangaliB/tsis01-24B031668/issues/new';
+  var DESKTOP_MQ = '(min-width: 900px)'; /* keep in sync with the breakpoint in style.css */
   var MAX_URL_LENGTH = 8000; /* GitHub rejects longer request lines (D-01) */
 
   var root = document.documentElement;
@@ -82,7 +82,8 @@
       });
     });
     var titleEl = document.querySelector('title[data-i18n]');
-    if (titleEl) { document.title = t(titleEl.getAttribute('data-i18n')); }
+    var title = titleEl ? t(titleEl.getAttribute('data-i18n')) : null;
+    if (typeof title === 'string') { document.title = title; }
   }
 
   function updateButtons() {
@@ -114,9 +115,10 @@
      visitor stays at the same place even if the new text has another length. */
   function captureAnchor() {
     if ((window.pageYOffset || 0) <= 0) { return null; }
-    var offset = document.querySelector('.site-header') &&
-      window.getComputedStyle(document.querySelector('.site-header')).position === 'sticky' &&
-      window.innerWidth < 900 ? document.querySelector('.site-header').offsetHeight : 0;
+    var header = document.querySelector('.site-header');
+    var isMobile = !(window.matchMedia && window.matchMedia(DESKTOP_MQ).matches);
+    var offset = header && isMobile &&
+      window.getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
     var nodes = document.querySelectorAll('main h1, main h2, main h3, main p, main li, main dt, main dd, main label');
     for (var i = 0; i < nodes.length; i++) {
       var rect = nodes[i].getBoundingClientRect();
@@ -147,6 +149,10 @@
     applyTexts();
     updateButtons();
     updateLangLinks();
+
+    if (initial && fromUrl() === code) {
+      store(code); /* a shared ?lang= link is remembered too (FR-03, review R-11) */
+    }
 
     if (!initial) {
       store(code);
@@ -197,7 +203,7 @@
     });
 
     if (window.matchMedia) {
-      var desktop = window.matchMedia('(min-width: 900px)');
+      var desktop = window.matchMedia(DESKTOP_MQ);
       var onChange = function () { if (desktop.matches) { setMenu(false); } };
       if (desktop.addEventListener) { desktop.addEventListener('change', onChange); }
       else if (desktop.addListener) { desktop.addListener(onChange); }
@@ -319,7 +325,9 @@
       var params = new URLSearchParams();
       params.set('title', subject);
       params.set('body', message + '\n\n— ' + name);
-      var url = ISSUE_URL + '?' + params.toString();
+      /* The issue URL is written once, in the fallback link's href in index.html (R-08). */
+      var issueUrl = statusLink.getAttribute('data-issue-url') || statusLink.getAttribute('href');
+      var url = issueUrl.split('?')[0] + '?' + params.toString();
 
       if (url.length > MAX_URL_LENGTH) {
         statusBox.classList.add('is-error');
