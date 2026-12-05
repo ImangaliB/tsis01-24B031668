@@ -68,7 +68,7 @@ people are used, so no third-party photo permission is needed.
 | Copyright | Using images, icons, fonts or code without a licence. | Only own SVG artwork and system fonts; no third-party libraries; every item listed in `LICENSES.md`. | Low |
 | False claims | AI-generated text inventing awards, skills or experience (the first AI output contained generic claims). | I rewrote all content from my own facts; "achievements" section states honestly that I have no competition awards yet; team project marked as team work. | Low |
 | Bias in generated text | AI translations or descriptions that sound boastful, gendered or culturally odd, especially in Kazakh. | I reviewed kk/ru/en myself, used neutral wording, kept the same meaning in all three languages. | Medium (Kazakh is my second working language for technical terms) |
-| Account security | Losing the GitHub or InfinityFree account, leaking credentials into the public repo. | Separate passwords for GitHub and InfinityFree, GitHub pushes with a personal access token instead of the password (enabling 2FA is my next step); no credentials in files; `.gitignore` for local secrets; credentials never pasted into AI prompts. | Low |
+| Account security | Losing the GitHub or InfinityFree account, leaking credentials into the public repo. | GitHub pushes use a personal access token instead of the account password; enabling 2FA on GitHub and InfinityFree is my next step; no credentials in files; `.gitignore` for local secrets; credentials never pasted into AI prompts. | Low |
 | Spam / abuse via contact form | Bots sending spam to me. | The form does not send anything itself; it opens a GitHub issue that requires a GitHub login, so GitHub's own spam protection applies. | Low |
 
 ## Contact method
