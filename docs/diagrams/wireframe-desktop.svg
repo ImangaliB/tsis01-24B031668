@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" font-family="Arial, sans-serif" font-size="14">
+  <title>Low-fidelity wireframe — desktop (≥ 900 px)</title>
+  <rect width="1000" height="700" fill="#fff"/>
+  <rect x="20" y="20" width="960" height="660" fill="none" stroke="#333" stroke-width="2"/>
+  <text x="30" y="14" font-size="12" fill="#555">Desktop ≥ 900 px — two columns, sidebar is sticky</text>
+  <!-- sidebar -->
+  <rect x="40" y="40" width="260" height="620" fill="#f2f2f2" stroke="#333"/>
+  <circle cx="110" cy="110" r="45" fill="none" stroke="#333"/><text x="98" y="115">IB</text>
+  <rect x="60" y="170" width="200" height="22" fill="#ccc"/><text x="66" y="186">Name (h1)</text>
+  <rect x="60" y="198" width="180" height="14" fill="#ddd"/><text x="66" y="209" font-size="11">tagline</text>
+  <rect x="60" y="230" width="210" height="30" fill="none" stroke="#333"/>
+  <text x="70" y="250">[ҚАЗ] [РУС] [ENG]  ← language buttons</text>
+  <g font-size="13">
+    <text x="60" y="295">Home</text><text x="60" y="320">Education</text><text x="60" y="345">Subjects</text>
+    <text x="60" y="370">Activities</text><text x="60" y="395">Projects</text><text x="60" y="420">Plans</text>
+    <text x="60" y="445">Contact</text><text x="60" y="470">Privacy</text>
+  </g>
+  <text x="150" y="380" font-size="11" fill="#555">← nav (anchors)</text>
+  <rect x="60" y="600" width="200" height="30" fill="#ddd"/><text x="66" y="620" font-size="12">GitHub link</text>
+  <!-- content -->
+  <rect x="330" y="40" width="630" height="110" fill="none" stroke="#333"/>
+  <text x="345" y="65" font-weight="bold">INTRO (data-section=intro)</text>
+  <rect x="345" y="78" width="590" height="10" fill="#ddd"/><rect x="345" y="96" width="540" height="10" fill="#ddd"/><rect x="345" y="114" width="400" height="10" fill="#ddd"/>
+  <rect x="330" y="165" width="630" height="120" fill="none" stroke="#333"/>
+  <text x="345" y="190" font-weight="bold">EDUCATION — timeline</text>
+  <circle cx="360" cy="215" r="6" fill="#333"/><text x="375" y="220">2024 – now · KBTU · Information Systems</text>
+  <circle cx="360" cy="255" r="6" fill="#333"/><text x="375" y="260">… – 2024 · Iqanat High School of Burabay</text>
+  <line x1="360" y1="221" x2="360" y2="249" stroke="#333"/>
+  <rect x="330" y="300" width="630" height="150" fill="none" stroke="#333"/>
+  <text x="345" y="325" font-weight="bold">SUBJECTS — card grid (2–3 columns)</text>
+  <g fill="none" stroke="#333">
+    <rect x="345" y="335" width="190" height="45"/><rect x="550" y="335" width="190" height="45"/><rect x="755" y="335" width="190" height="45"/>
+    <rect x="345" y="390" width="190" height="45"/><rect x="550" y="390" width="190" height="45"/><rect x="755" y="390" width="190" height="45"/>
+  </g>
+  <rect x="330" y="465" width="305" height="90" fill="none" stroke="#333"/><text x="345" y="490" font-weight="bold">ACTIVITIES</text>
+  <rect x="655" y="465" width="305" height="90" fill="none" stroke="#333"/><text x="670" y="490" font-weight="bold">PROJECTS (cards + links)</text>
+  <rect x="330" y="570" width="305" height="90" fill="none" stroke="#333"/><text x="345" y="595" font-weight="bold">PLANS</text>
+  <rect x="655" y="570" width="305" height="90" fill="none" stroke="#333"/><text x="670" y="595" font-weight="bold">CONTACT form · PRIVACY</text>
+  <rect x="670" y="605" width="200" height="14" fill="none" stroke="#333"/><rect x="670" y="625" width="200" height="22" fill="none" stroke="#333"/>
+  <rect x="880" y="625" width="60" height="22" fill="#ccc"/><text x="887" y="641" font-size="11">Send</text>
+</svg>

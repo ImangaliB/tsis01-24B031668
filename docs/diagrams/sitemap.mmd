@@ -1,0 +1,16 @@
+%% Sitemap of the personal website (Mermaid flowchart)
+flowchart TD
+    root["https://&lt;subdomain&gt;/ (index.html)"]
+    root --> intro["#intro — Home / introduction"]
+    root --> edu["#education — KBTU, major, high school"]
+    root --> subj["#subjects — Completed subjects"]
+    root --> act["#activities — Hobbies, achievements, extracurricular"]
+    root --> proj["#projects — Projects"]
+    root --> plans["#plans — Future plans"]
+    root --> contact["#contact — GitHub link + message form"]
+    root --> privacy["#privacy — Privacy statement"]
+    root -.->|"?lang=kk | ru | en"| langs["Same page in Kazakh / Russian / English"]
+    err["404.html — Not found page"] -->|"Back home"| root
+    proj -.->|"external, new tab"| ext1["github.com/orazbaevdnr/student-marketplace"]
+    contact -.->|"external, new tab"| ext2["github.com/ImangaliB"]
+    contact -.->|"prefilled issue, new tab"| ext3["github.com/ImangaliB/tsis01-24B031668/issues/new"]

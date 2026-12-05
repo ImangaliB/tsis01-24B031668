@@ -1,0 +1,21 @@
+%% Sequence diagram: switching the language (FR-02, FR-03)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Language button (data-testid=lang-xx)
+    participant A as app.js (setLanguage)
+    participant D as i18n.js dictionary
+    participant S as localStorage
+    participant H as DOM (html, title, [data-i18n])
+    V->>B: click "РУС"
+    B->>A: setLanguage("ru")
+    A->>D: read I18N.ru
+    alt language exists
+        D-->>A: key/value strings
+        A->>H: html.lang = "ru", document.title, meta description
+        A->>H: replace textContent of every [data-i18n] element
+        A->>H: set aria-pressed on buttons, update ?lang= in URL
+        A->>S: save "lang" = "ru"
+        A-->>V: page shown in Russian at the same scroll position
+    else unknown code or storage blocked
+        A->>H: fall back to English, keep page usable
+    end

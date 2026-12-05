@@ -1,0 +1,35 @@
+@startuml component
+' Component diagram of the static website (as uploaded to InfinityFree htdocs)
+skinparam componentStyle rectangle
+node "Visitor browser" {
+  component "index.html\n(semantic sections,\nEnglish fallback text)" as HTML
+  component "404.html" as E404
+  component "css/style.css\n(custom properties,\nresponsive layout)" as CSS
+  component "js/i18n.js\n(I18N dictionary:\nkk, ru, en)" as I18N
+  component "js/app.js\n(language switcher,\nmenu, form, reveal)" as APP
+  database "localStorage\n(lang)" as LS
+  component "img/*.svg\n(monogram, favicon)" as IMG
+}
+node "InfinityFree (Apache, HTTPS)" {
+  component ".htaccess\n(HTTPS redirect,\nheaders, 404)" as HT
+  folder "htdocs/" as DOCS
+}
+cloud "GitHub" {
+  component "Issues: new issue page" as ISS
+  component "Repositories / profile" as REPO
+}
+DOCS --> HTML : serves
+DOCS --> E404 : serves on not found
+HT ..> DOCS : configures
+HTML --> CSS
+HTML --> I18N
+HTML --> APP
+HTML --> IMG
+E404 --> CSS
+E404 --> I18N
+E404 --> APP
+APP --> I18N : reads strings
+APP --> LS : save / load language
+APP ..> ISS : opens prefilled URL (new tab)
+HTML ..> REPO : links (new tab)
+@enduml
