@@ -9,6 +9,7 @@
   var DEFAULT_LANG = 'en';
   var STORAGE_KEY = 'lang';
   var ISSUE_URL = 'https://github.com/ImangaliB/tsis01-24B031668/issues/new';
+  var MAX_URL_LENGTH = 8000; /* GitHub rejects longer request lines (D-01) */
 
   var root = document.documentElement;
   var current = DEFAULT_LANG;
@@ -247,7 +248,7 @@
     var RULES = {
       name: { min: 2, max: 60, key: 'form.err.name' },
       subject: { min: 3, max: 100, key: 'form.err.subject' },
-      message: { min: 10, max: 2000, key: 'form.err.message' }
+      message: { min: 10, max: 1000, key: 'form.err.message' }
     };
     var statusBox = document.getElementById('form-status');
     var statusText = document.getElementById('form-status-text');
@@ -319,6 +320,13 @@
       params.set('title', subject);
       params.set('body', message + '\n\n— ' + name);
       var url = ISSUE_URL + '?' + params.toString();
+
+      if (url.length > MAX_URL_LENGTH) {
+        statusBox.classList.add('is-error');
+        showMessage(statusText, 'form.err.tooLong');
+        form.elements.message.focus();
+        return;
+      }
 
       /* The fallback link opens the same URL; clicking it programmatically keeps
          target="_blank" and rel="noopener noreferrer". */
