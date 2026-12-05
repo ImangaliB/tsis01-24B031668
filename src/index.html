@@ -171,7 +171,7 @@
           <div class="projects">
             <article class="project">
               <p class="badge" data-i18n="proj.market.badge">Team project</p>
-              <h3 class="project-title" data-i18n="proj.market.title">Student Marketplace</h3>
+              <h3 class="project-title" lang="en" data-i18n="proj.market.title">Student Marketplace</h3>
               <p data-i18n="proj.market.text">A campus marketplace where students buy and sell textbooks, electronics and dorm items. It has seller reviews and time-based discounts.</p>
               <p class="project-stack" data-i18n="proj.market.stack">Backend: Spring Boot (Java 21, PostgreSQL). Frontend: React, Vite, TypeScript, Tailwind.</p>
               <p class="project-links">
@@ -216,7 +216,7 @@
                      aria-describedby="f-name-hint f-name-error"
                      placeholder="Your name" data-i18n-attr="placeholder:form.name.placeholder">
               <p class="hint" id="f-name-hint" data-i18n="form.name.hint">2–60 characters</p>
-              <p class="field-error" id="f-name-error"></p>
+              <p class="field-error" aria-live="polite" id="f-name-error"></p>
             </div>
 
             <div class="field">
@@ -225,7 +225,7 @@
                      aria-describedby="f-subject-hint f-subject-error"
                      placeholder="What is it about?" data-i18n-attr="placeholder:form.subject.placeholder">
               <p class="hint" id="f-subject-hint" data-i18n="form.subject.hint">3–100 characters</p>
-              <p class="field-error" id="f-subject-error"></p>
+              <p class="field-error" aria-live="polite" id="f-subject-error"></p>
             </div>
 
             <div class="field">
@@ -234,7 +234,7 @@
                         aria-describedby="f-message-hint f-message-error"
                         placeholder="Write your message here" data-i18n-attr="placeholder:form.message.placeholder"></textarea>
               <p class="hint" id="f-message-hint" data-i18n="form.message.hint">10–1000 characters</p>
-              <p class="field-error" id="f-message-error"></p>
+              <p class="field-error" aria-live="polite" id="f-message-error"></p>
             </div>
 
             <button type="submit" class="btn btn-primary" data-i18n="form.submit">Open on GitHub</button>
