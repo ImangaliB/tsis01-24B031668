@@ -69,7 +69,7 @@ def print_pdf(body, out_pdf, title):
     profile = tempfile.mkdtemp()
     subprocess.run([CHROME, "--headless=new", f"--user-data-dir={profile}", "--allow-file-access-from-files",
                     "--no-pdf-header-footer", f"--print-to-pdf={out_pdf}", f"file://{tmp_path}"],
-                   check=True, capture_output=True)
+                   check=True, capture_output=True, timeout=120)
     os.unlink(tmp_path)
     print("wrote", os.path.relpath(out_pdf, ROOT))
 
